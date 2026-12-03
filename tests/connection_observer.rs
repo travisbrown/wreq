@@ -211,7 +211,7 @@ async fn check_connection(
     let mut builder = Client::builder()
         .no_proxy()
         .http1_only()
-        .tls_cert_verification(false)
+        .tls_verify(false)
         .tls_verify_hostname(false)
         .tls_info(tls_info)
         .timeout(Duration::from_secs(5))
@@ -352,7 +352,7 @@ async fn observes_http2_tls_without_response_tls_info() {
         let events = Arc::new(Events::default());
         let client = Client::builder()
             .no_proxy()
-            .tls_cert_verification(false)
+            .tls_verify(false)
             .tls_verify_hostname(false)
             .tls_info(false)
             .timeout(Duration::from_secs(5))
